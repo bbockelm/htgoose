@@ -1,0 +1,35 @@
+# Build-context exclusions. Keep this list minimal — anything missing
+# here ends up in the docker build context and slows every layer.
+
+# Git
+.git
+.gitignore
+.github
+
+# Go build artifacts
+*.test
+*.out
+/bin/
+/.gocache/
+/.gotmp/
+
+# IDE / OS
+.vscode/
+.idea/
+*.swp
+*.swo
+.DS_Store
+
+# Docker bookkeeping
+Dockerfile
+.dockerignore
+
+# Reference checkouts (large, never needed inside the image)
+reference/
+
+# Runtime artifacts
+*.log
+condor_config.local
+/log/
+/spool/
+/execute/

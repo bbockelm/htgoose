@@ -1,0 +1,42 @@
+<?xml version="1.0" encoding="ISO-8859-1"?>
+<!--
+  Minimal glideinWMS factory config for the integration testbed. This
+  is a starting point sufficient for `gwms-factory reconfig` to
+  succeed and the factory daemon to start; it does NOT yet define a
+  real entry point. Iterate as the testbed matures.
+
+  Reference template:
+    reference/glideinwms/build/packaging/rpm/glideinWMS.xml
+-->
+<glidein factory_name="htgoose-it-factory"
+         factory_versioning="False"
+         glidein_name="htgoose-it"
+         loop_delay="60"
+         schedd_name="schedd_glideins2@@@HOSTNAME@@">
+    <attrs>
+        <attr name="CONDOR_OS" value="default"/>
+        <attr name="CONDOR_ARCH" value="default"/>
+        <attr name="GLIDEIN_REQUIRE_VOMS" value="False"/>
+        <attr name="USE_CCB" value="False"/>
+    </attrs>
+    <condor_tarballs>
+        <condor_tarball arch="default" os="default"
+                        version="default"
+                        base_dir="/usr"/>
+    </condor_tarballs>
+    <entries>
+        <!-- Empty for now — the entry that submits to our local CE
+             will be added once the CE route is verified working. -->
+    </entries>
+    <files/>
+    <monitor base_dir="/var/lib/gwms-factory/web-area/monitor"
+             flot_dir="/usr/share/javascriptrrd/flot"
+             javascriptrrd_dir="/usr/share/javascriptrrd"
+             jquery_dir="/usr/share/javascriptrrd/flot"/>
+    <stage base_dir="/var/lib/gwms-factory/web-area/stage"
+           use_symlink="True" web_base_url="http://@@HOSTNAME@@/factory/stage"/>
+    <submit base_client_log_dir="/var/lib/gwms-factory/client-proxies"
+            base_client_proxies_dir="/var/lib/gwms-factory/client-proxies"
+            base_dir="/var/lib/gwms-factory/work-dir"
+            base_log_dir="/var/log/gwms-factory"/>
+</glidein>
